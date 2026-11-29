@@ -29,8 +29,7 @@ mostram o login.
 
 A sessão (`SessaoService`) fica no topo do app em um
 `ChangeNotifierProvider`. As telas usam `context.read` e `context.watch`, sem
-receber a sessão pelo construtor. O token vive somente na memória; ao
-recarregar a página, é preciso entrar novamente.
+receber a sessão pelo construtor.
 
 O cadastro chama `POST /usuarios/` pelas mesmas camadas do login e já entra
 com a conta nova. Quando a API recusa um e-mail repetido ou campo inválido, a
@@ -81,3 +80,24 @@ Na pasta `frontend/`:
 ```powershell
 flutter test
 ```
+
+## Preparação para a nuvem
+
+No Railway, crie um PostgreSQL e uma API a partir deste repositório, com
+diretório raiz `backend`. O Dockerfile instala as dependências e aplica as
+migrações antes de iniciar a API. Configure `DATABASE_URL` com o endereço do
+PostgreSQL começando por `postgresql+psycopg://` e `SECRET_KEY` com uma chave
+aleatória. Após criar o app, configure `ENDERECO_DO_APP` com seu endereço
+HTTPS, sem barra no final. Essas variáveis são privadas e não vão para o Git.
+
+Na Vercel, importe o repositório, selecione o diretório raiz `frontend` e o
+framework Other. Configure `API_URL` com o endereço HTTPS da API, sem barra no
+final, e use como comando de build:
+
+```sh
+git clone https://github.com/flutter/flutter.git -b stable --depth 1 sdk && sdk/bin/flutter build web --dart-define=API_URL=$API_URL
+```
+
+O diretório de saída é `build/web`. Se o endereço da API mudar, atualize a
+variável e faça um novo build. O banco local SQLite permanece separado do banco
+na nuvem. Acrescente aqui os endereços públicos do app e da API após publicar.
