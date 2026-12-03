@@ -101,3 +101,8 @@ git clone https://github.com/flutter/flutter.git -b stable --depth 1 sdk && sdk/
 O diretório de saída é `build/web`. Se o endereço da API mudar, atualize a
 variável e faça um novo build. O banco local SQLite permanece separado do banco
 na nuvem. Acrescente aqui os endereços públicos do app e da API após publicar.
+
+## No ar
+
+- App: https://web3-eight.vercel.app
+- API e suas rotas: https://pool-care-pro-front-production.up.railway.app/docs
